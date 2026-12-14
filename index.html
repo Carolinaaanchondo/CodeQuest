@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeQuest is an interactive programming quiz for practicing JavaScript, Java, and SQL.">
+    <title>CodeQuest | Practice programming with confidence</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#quiz-app">Skip to quiz application</a>
+
+    <header class="site-header">
+        <div class="page-width header-inner">
+            <a class="brand" href="#top" aria-label="CodeQuest home">
+                <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+                <span>Code<span class="brand-accent">Quest</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#how-it-works">How it works</a>
+                <a class="nav-cta" href="#quiz-app">Start practicing <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="quiz-app" class="page-width">
+        <!-- Welcome screen: users choose which topic to practice. -->
+        <section id="welcome-screen" class="screen welcome-layout" aria-labelledby="welcome-title">
+            <div class="intro-panel">
+                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A SMALL QUIZ. A BIG STEP FORWARD.</p>
+                <h1 id="welcome-title">Make your next <span class="gradient-text">breakthrough</span> in code.</h1>
+                <p class="intro-text">A bite-sized practice space for developers in the making. Pick a language, answer real questions, and see how much you know.</p>
+
+                <div class="code-window" aria-label="Example JavaScript code">
+                    <div class="window-topbar">
+                        <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span>little-wins.js</span>
+                        <span class="window-language">JS</span>
+                    </div>
+                    <div class="code-lines">
+                        <div><span class="line-no">01</span><span class="code-purple">const</span> progress = <span class="code-yellow">"one step at a time"</span>;</div>
+                        <div><span class="line-no">02</span><span class="code-purple">function</span> <span class="code-blue">keepLearning</span>() {</div>
+                        <div><span class="line-no">03</span>&nbsp;&nbsp;<span class="code-purple">return</span> progress + <span class="code-yellow">" 🚀"</span>;</div>
+                        <div><span class="line-no">04</span>}</div>
+                        <div><span class="line-no">05</span><span class="code-green">// You have this.</span></div>
+                    </div>
+                </div>
+                <div class="feature-line"><span aria-hidden="true">✦</span> No account needed <span aria-hidden="true">·</span> Instant feedback <span aria-hidden="true">·</span> Save your best score</div>
+            </div>
+
+            <div class="welcome-card">
+                <div class="card-topline"><span class="small-pill">YOUR PRACTICE SESSION</span><span class="sparkle" aria-hidden="true">✳</span></div>
+                <h2>Choose your quest</h2>
+                <p class="muted-text">What would you like to practice today?</p>
+
+                <div class="topic-options" role="group" aria-label="Choose a programming topic">
+                    <button type="button" class="topic-option is-selected" data-topic="javascript" aria-pressed="true">
+                        <span class="topic-symbol topic-symbol--js" aria-hidden="true">JS</span>
+                        <span class="topic-copy"><strong>JavaScript</strong><small>DOM, arrays &amp; logic</small></span>
+                        <span class="topic-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button type="button" class="topic-option" data-topic="java" aria-pressed="false">
+                        <span class="topic-symbol topic-symbol--java" aria-hidden="true">JV</span>
+                        <span class="topic-copy"><strong>Java</strong><small>Objects, collections &amp; syntax</small></span>
+                        <span class="topic-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button type="button" class="topic-option" data-topic="sql" aria-pressed="false">
+                        <span class="topic-symbol topic-symbol--sql" aria-hidden="true">DB</span>
+                        <span class="topic-copy"><strong>SQL</strong><small>Queries, filters &amp; data</small></span>
+                        <span class="topic-arrow" aria-hidden="true">↗</span>
+                    </button>
+                </div>
+
+                <div class="session-stats">
+                    <div><span class="stat-label">Questions</span><strong id="question-count">8</strong></div>
+                    <div><span class="stat-label">Personal best</span><strong id="best-score">Not yet</strong></div>
+                </div>
+                <button type="button" id="start-btn" class="button button--primary button--full">Start quiz <span aria-hidden="true">→</span></button>
+                <p class="micro-copy">Your best score is saved in this browser.</p>
+            </div>
+        </section>
+
+        <!-- Quiz screen: JavaScript supplies questions, answer options, and feedback. -->
+        <section id="quiz-screen" class="screen quiz-layout" aria-labelledby="question-text" hidden>
+            <div class="quiz-meta">
+                <div>
+                    <span class="small-pill">NOW PRACTICING</span>
+                    <p class="quiz-topic" id="topic-title">JavaScript</p>
+                </div>
+                <div class="score-counter" aria-live="polite"><span>Score</span><strong id="score-display">0</strong><span id="score-total">/ 8</span></div>
+            </div>
+
+            <div class="progress-area">
+                <div class="progress-labels"><label for="quiz-progress">Your progress</label><span id="progress-text">0 of 8 completed</span></div>
+                <progress id="quiz-progress" value="0" max="8">0 of 8 completed</progress>
+            </div>
+
+            <div class="question-card">
+                <div class="question-topline"><span id="question-number">QUESTION 01</span><span class="question-tag">SELECT ONE ANSWER</span></div>
+                <h2 id="question-text" tabindex="-1"></h2>
+                <pre id="question-code" class="question-code" hidden><code id="code-text"></code></pre>
+                <div id="answers" class="answers-list" role="radiogroup" aria-label="Answer choices"></div>
+
+                <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+                <div class="question-actions">
+                    <button type="button" id="check-btn" class="button button--primary" disabled>Check answer <span aria-hidden="true">→</span></button>
+                    <button type="button" id="next-btn" class="button button--primary" hidden>Next question <span aria-hidden="true">→</span></button>
+                    <span id="selection-hint" class="selection-hint">Choose one answer to continue.</span>
+                </div>
+            </div>
+            <p class="quiz-footnote">Take your time. Every question is a chance to learn something new.</p>
+        </section>
+
+        <!-- Results screen: shows score and saved personal best. -->
+        <section id="results-screen" class="screen results-layout" aria-labelledby="results-title" hidden>
+            <div class="results-card">
+                <div class="results-icon" aria-hidden="true">★</div>
+                <span class="small-pill">QUEST COMPLETE</span>
+                <h2 id="results-title" tabindex="-1">You made it to the finish line.</h2>
+                <p id="results-topic" class="muted-text">JavaScript quiz results</p>
+                <div class="result-score"><strong id="results-score">0</strong><span id="results-total">/ 8</span></div>
+                <p id="results-message">Practice makes progress.</p>
+                <div class="results-stats">
+                    <div><span class="stat-label">Accuracy</span><strong id="results-accuracy">0%</strong></div>
+                    <div><span class="stat-label">Correct answers</span><strong id="results-correct">0</strong></div>
+                    <div><span class="stat-label">Personal best</span><strong id="results-best">0 / 8</strong></div>
+                </div>
+                <p id="new-best-note" class="new-best" hidden>★ New personal best! Keep it going.</p>
+                <div class="results-actions">
+                    <button type="button" id="retry-btn" class="button button--primary">Try again <span aria-hidden="true">↻</span></button>
+                    <button type="button" id="change-topic-btn" class="button button--secondary">Choose another topic</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="how-it-works" class="how-section">
+        <div class="page-width">
+            <div class="how-heading"><span class="small-pill">HOW IT WORKS</span><h2>Small steps. Real progress.</h2></div>
+            <div class="how-grid">
+                <article class="how-card"><span class="how-number">01</span><h3>Pick your topic</h3><p>Choose JavaScript, Java, or SQL to practice skills you actually use.</p></article>
+                <article class="how-card"><span class="how-number">02</span><h3>Think it through</h3><p>Answer eight multiple-choice questions and get an explanation after each answer.</p></article>
+                <article class="how-card"><span class="how-number">03</span><h3>Beat your best</h3><p>Review your results, restart, and build confidence with every round.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="page-width footer-inner"><span>CodeQuest <span aria-hidden="true">✦</span> An interactive learning project</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+</body>
+</html>
